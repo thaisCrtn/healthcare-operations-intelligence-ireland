@@ -63,16 +63,37 @@ healthcare-operations-intelligence-ireland/
 └── requirements.txt
 ```
 
-## Data Sources
+## Data Sources and References
 
-The project prioritizes official and publicly available data from Irish institutions and European statistical sources, including:
+This project uses publicly available data and research from Irish public institutions, official statistical agencies, and peer-reviewed studies. Sources are documented by analysis area so that findings can be traced back to the original publications.
 
-- **CSO** — Central Statistics Office
-- **HSE** — Health Service Executive
-- **HIQA** — Health Information and Quality Authority
-- **NTPF** — National Treatment Purchase Fund
-- **Department of Health**
-- **Eurostat** — European statistical data
+### Official Statistics and Government Data
+
+| Analysis area | Source | Data / publication | Link |
+|---|---|---|---|
+| Demographic Analysis | Central Statistics Office (CSO) | Population Estimates by Age Group, Sex and Year (PEA01) | [CSO PxStat](https://data.cso.ie/) |
+| Demographic Analysis | Eurostat | Population and health-related statistical datasets | [Eurostat Data Browser](https://ec.europa.eu/eurostat/databrowser/) |
+| Home Care Operations | Health Service Executive (HSE) | Parliamentary Questions 15085/26 and 15086/26 on Home Support waiting lists and hours | [HSE](https://www.hse.ie/) |
+| Home Care Operations / Government Support | Health Service Executive (HSE) | Home Support service and expenditure information, including parliamentary question responses | [HSE](https://www.hse.ie/) |
+| Nursing Home Intelligence | Health Information and Quality Authority (HIQA) | Registered nursing homes and residential care regulation information | [HIQA](https://www.hiqa.ie/) |
+| Unpaid Family Carers | Central Statistics Office (CSO) | Census 2022 Profile 4 — Disability, Health and Carers; Table F4030, Carers (Number) | [CSO — Census 2022 Profile 4 data](https://www.cso.ie/en/releasesandpublications/ep/p-cpp4/censusofpopulation2022profile4-disabilityhealthandcarers/data/) |
+| Caregiver Health & Wellbeing | Central Statistics Office (CSO) | Irish Health Survey 2019 — Carers and Social Supports, Table 3.3: Health indicators of carers and non-carers | [CSO — Carers and Social Supports](https://www.cso.ie/en/releasesandpublications/ep/p-ihsc/irishhealthsurvey2019-carersandsocialsupports/carers/) |
+
+### Research on Paid Care Workers
+
+| Population | Reference | Evidence type | Link |
+|---|---|---|---|
+| Paid Home Care Workers | Cullen-Smith, S., McKeown, A., McKenna, K. and Giggins, O. M. (2025). *Coping Together: A Qualitative Study Exploring the Work of Home Health Care Assistants in Ireland*. Geriatrics, 10(5), 128. | Qualitative interviews with 10 Home Health Care Assistants | [Read the study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12564881/) |
+| Nursing Home Workers | SIPTU (2026). *Care at the Breaking Point: SIPTU Nursing Home Workers Survey 2025*. | Survey of 760 nursing home workers, primarily Healthcare Assistants | [Read the report (PDF)](https://www.siptu.ie/wp-content/uploads/2026/05/Nursing-Home-Survey.pdf) |
+
+### Source Evaluation and Use
+
+- Official statistics are prioritised for quantitative analysis wherever suitable data are available.
+- Research studies and workforce surveys are used to provide context on working conditions, health and wellbeing.
+- Qualitative findings are treated as reported experiences, not as estimates of prevalence across the entire workforce.
+- Survey findings are interpreted in the context of their sample, data collection period and methodology.
+- Definitions may differ between sources. For this reason, populations and indicators are not combined unless they are sufficiently comparable.
+- Each notebook should document the specific dataset, table or report used, its relevant time period, and any limitations affecting interpretation.
 
 ## Project Status
 
