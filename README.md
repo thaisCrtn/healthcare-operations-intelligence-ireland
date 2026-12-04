@@ -101,8 +101,8 @@ This project uses publicly available data and research from Irish public institu
 
 - [x] Demographic Population Analysis — CSO and Eurostat
 - [x] Home Care Operations
-- [ ] Nursing Home Intelligence
-- [ ] Unpaid Family Carers
+- [x] Nursing Home Intelligence
+- [x] Unpaid Family Carers
 - [ ] Caregiver Health & Wellbeing
 - [ ] Final analysis and dashboard
 
