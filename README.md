@@ -22,7 +22,7 @@ The dashboard is published as a static website using GitHub Pages. It presents f
 - **Family Carers** — unpaid family caregiving, demographics and caring intensity.
 - **Caregiver Wellbeing** — available health indicators for unpaid carers and reported working conditions among paid care workers.
 
-The website is a presentation layer built for public access. It does not connect directly to the private PostgreSQL database; the dashboard uses data made available to the static site.
+The website is a presentation layer built for public access. It does not connect directly to the private PostgreSQL database; the dashboard uses data made available to the static site.\n\n**Dashboard report (PDF):** [View the five-page Power BI dashboard](docs/healthcare-operations-intelligence-dashboard.pdf.pdf).
 
 ## Project overview
 
