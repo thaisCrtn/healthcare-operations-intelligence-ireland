@@ -1,157 +1,127 @@
 # Healthcare Operations Intelligence Ireland
 
-![Python](https://img.shields.io/badge/Python-Data%20Analysis-blue)
-![Public Data](https://img.shields.io/badge/Data-Public%20Sources-green)
-![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
+![Python](https://img.shields.io/badge/Python-Analysis-blue)
+![PostgreSQL](https://img.shields.io/badge/SQL-PostgreSQL-336791)
+![Dashboard](https://img.shields.io/badge/Dashboard-GitHub%20Pages-222222)
+![Data](https://img.shields.io/badge/Data-Public%20Sources-2E8B57)
+![Status](https://img.shields.io/badge/Status-Active%20Development-orange)
 
-## Project Overview
+**An end-to-end data analytics portfolio project exploring Ireland's long-term care system.**
 
-This project investigates Ireland's long-term care system using publicly available data, with a focus on **Home Care, Nursing Homes, and Unpaid Family Carers**. It also examines the physical health and wellbeing of people involved in providing care, including paid care workers and unpaid family carers.
+## Live dashboard
 
-The project brings together operational, demographic, workforce, and government-support information to explore how care needs and service provision are changing in Ireland.
+Explore the interactive dashboard:
 
-The repository contains analysis notebooks, source documentation, a processed-data inventory, and preliminary findings. The integrated analysis and final reporting are still in development.
+**[Open Healthcare Operations Intelligence Ireland](https://thaiscrtn.github.io/healthcare-operations-intelligence-ireland/)**
 
-## Business Problem
+The dashboard is published as a static website using GitHub Pages. It presents five analytical sections:
 
-Ireland's ageing population creates increasing demand for long-term care. Understanding this demand requires more than looking at population growth alone: service waiting lists, hours delivered, residential care capacity, unpaid caregiving, and caregiver wellbeing provide different perspectives on the care system.
+- **Home Care** — Home Support waiting lists, hours delivered and demand indicators.
+- **Nursing Homes** — registered facilities, residential bed capacity and county-level distribution.
+- **Government Support** — public expenditure and selected support schemes.
+- **Family Carers** — unpaid family caregiving, demographics and caring intensity.
+- **Caregiver Wellbeing** — available health indicators for unpaid carers and reported working conditions among paid care workers.
 
-The project explores how available public data can describe the relationship between demand for care, service delivery, and the people who provide care.
+The website is a presentation layer built for public access. It does not connect directly to the private PostgreSQL database; the dashboard uses data made available to the static site.
 
-## Main Research Question
+## Project overview
 
-**How does Ireland's long-term care system respond to growing demand through Home Support, Nursing Homes, and unpaid family caregiving?**
+Ireland's ageing population and the growing complexity of care needs create challenges for the long-term care system. This project brings together public data on home support, residential care capacity, unpaid family caregiving, government expenditure and caregiver wellbeing to examine different dimensions of care provision.
 
-## Key Research Questions
+### Main research question
 
-- How are Home Support waiting lists and hours delivered changing over time?
-- Are people waiting for a new Home Support package experiencing the same trend as people waiting for additional hours?
-- How is the population aged 65 and over changing across age groups?
-- What do public indicators show about functional limitations among older people?
-- What information is available about Nursing Home capacity and distribution?
-- What are the demographic and economic characteristics of unpaid family carers?
-- What health, wellbeing, and working-condition challenges are reported by paid and unpaid caregivers?
+**How does Ireland's long-term care system respond to growing demand through Home Support, Nursing Homes and unpaid family caregiving?**
 
-## Analysis Areas
+The analysis considers service activity, waiting-list indicators, demographic change, residential capacity, public funding and the people who provide care. The project is descriptive: associations between indicators are not treated as evidence of causation.
 
-| Area | Focus |
+## Analytical scope
+
+| Workstream | Main topics |
 |---|---|
-| Home Care Operations | Home Support hours delivered, waiting lists, and regional variation |
-| Demographic Analysis | Population ageing and functional limitations |
-| Nursing Home Intelligence | Registered facilities, bed capacity, and geographic distribution |
-| Unpaid Family Carers | Number of carers, demographic profiles, and caring intensity |
-| Caregiver Health & Wellbeing | Physical and mental health indicators and reported working conditions |
-| Government Support | Public expenditure, schemes, policy, and regulation |
+| Home Care | Monthly Home Support hours, new and additional waiting-list categories, regional variation and older population context |
+| Nursing Homes | Registered nursing homes, registered bed capacity and county-level capacity indicators |
+| Government Support | Home Support expenditure and activity, Fair Deal expenditure and carer support schemes |
+| Family Carers | Census 2022 counts, demographic and economic characteristics, and hours of unpaid care |
+| Caregiver Wellbeing | CSO health indicators for carers and non-carers, plus SIPTU survey findings on nursing home workers |
+| Demographic context | Population aged 65+ by age group and county, and Eurostat functional limitation indicators |
 
-## Tools & Technologies
+## Selected findings
 
-**Used in the current analysis**
+The following are descriptive findings from the project's analysis and should be interpreted alongside the source definitions and limitations documented in the repository.
 
-- **Programming:** Python
-- **Data manipulation:** Pandas, NumPy
-- **Visualization:** Matplotlib, Seaborn, Plotly
-- **Data extraction:** pdfplumber
-- **Analysis environment:** Jupyter Notebook
+### Home Support — 2025
 
-**Planned for data integration and reporting**
+Between January and December 2025:
 
-- SQL and PostgreSQL
-- Power BI
+- Total Home Support hours delivered increased by approximately **8.2%**.
+- The number waiting for a new Home Support package increased by approximately **7.1%**.
+- The number waiting for additional Home Support hours increased by approximately **23.9%**.
 
-The implementation status of each tool varies by analysis area; SQL/PostgreSQL and Power BI are part of the planned integration and reporting work.
+New-package and additional-hours waiting-list categories represent different service situations and should not be treated as a count of unique individuals without evidence that the categories do not overlap.
 
-## Data Sources
+### Demographic context — 2020–2025
 
-The project prioritises official Irish and European sources, supplemented by published research and workforce surveys.
+The population aged 85 and over increased by approximately **27%** in the CSO analysis. Age is relevant to long-term care planning, but does not by itself determine an individual's need for care.
 
-| Source | Use in the project |
+### Nursing home capacity
+
+The HIQA nursing home register used in the analysis contains **548 facility records**. The nursing home capacity analysis covers **26 counties** and reports registered capacity; it should not be interpreted as actual occupancy or available vacancies.
+
+### Family carers — Census 2022
+
+The analysis identifies **294,369 unpaid family carers** in the selected CSO Census 2022 total. The high-intensity group (43 or more hours of care per week) contains **86,407 carers**. The intensity distribution includes a separate "Not stated" category, which is excluded when calculating the share among carers who stated their hours.
+
+### Caregiver wellbeing
+
+The CSO Irish Health Survey 2019 comparison and the SIPTU nursing home workers survey are separate sources covering different populations and periods. For example, the SIPTU survey reports that 80% of surveyed workers identified understaffing as a cause of stress or burnout. This is a survey result, not an estimate for every care worker in Ireland.
+
+## Data sources
+
+The project uses public data and published research from:
+
+- **Health Service Executive (HSE):** Home Support waiting lists, hours delivered and service activity.
+- **Central Statistics Office (CSO):** population estimates, Census 2022 unpaid carers, nursing bed statistics and Irish Health Survey 2019.
+- **Eurostat:** self-reported limitations in usual activities (GALI).
+- **Health Information and Quality Authority (HIQA):** registered nursing home information.
+- **Parliamentary Budget Office (PBO):** carer support grant expenditure information.
+- **SIPTU:** Nursing Home Workers Survey 2025.
+- **Published academic research:** qualitative evidence on the experiences of paid Home Care workers.
+
+Detailed dataset descriptions, periods, definitions and caveats are recorded in [Data Sources](docs/data_sources.md).
+
+## Tools and technologies
+
+| Layer | Tools |
 |---|---|
-| Health Service Executive (HSE) | Home Support waiting lists and hours delivered |
-| Central Statistics Office (CSO) | Population estimates, Census data, and Irish Health Survey indicators |
-| Eurostat | Self-reported functional limitations (GALI) |
-| Health Information and Quality Authority (HIQA) | Nursing Home registration and residential care information |
-| SIPTU | Published survey evidence on Nursing Home workers' conditions |
-| Published academic research | Context on the experiences of paid Home Care workers |
-
-Detailed source definitions, time periods, formats, and limitations are documented in [docs/data_sources.md](docs/data_sources.md).
+| Data collection and preparation | Python, Pandas, NumPy |
+| Exploratory analysis | Jupyter Notebook |
+| Data visualisation and exploration | Matplotlib, Seaborn, Plotly |
+| Relational data layer | SQL, PostgreSQL |
+| Interactive public dashboard | HTML, CSS, JavaScript, Chart.js |
+| Version control and publication | Git, GitHub, GitHub Pages |
 
 ## Methodology
 
-1. **Business understanding** — define the care-system questions and the population groups being analysed.
-2. **Data collection** — obtain public datasets, official reports, and published research.
-3. **Source evaluation** — record publication periods, geographic coverage, definitions, and limitations.
-4. **Data preparation** — extract tables, standardise fields, assess missing values, and validate records.
-5. **Exploratory analysis** — examine trends, distributions, demographic differences, and operational indicators.
-6. **Data integration** — assess which sources can be compared or related based on their definitions and granularity.
-7. **Visualization and communication** — prepare charts and, in a later stage, consolidated reporting.
-8. **Interpretation** — distinguish descriptive patterns from causal claims and document analytical limitations.
+1. **Business understanding** — define the care-system questions and relevant populations.
+2. **Data collection** — retrieve public datasets, official reports and published research.
+3. **Source evaluation** — record definitions, time periods, geographic coverage and limitations.
+4. **Data preparation** — extract, clean and standardise source data while preserving original files.
+5. **Exploratory analysis** — examine trends, distributions and demographic differences in Python.
+6. **Relational modelling** — organise selected datasets in PostgreSQL and use SQL for reusable analytical queries.
+7. **Visualisation** — communicate key indicators through the public interactive dashboard.
+8. **Interpretation** — distinguish descriptive patterns from causal claims and document data limitations.
 
-## Preliminary Findings
+Python analysis is retained as the basis for data preparation and exploratory work. SQL is used to structure and query the analytical data; the intention is not to repeat the completed Python cleaning and exploratory analysis in SQL.
 
-The findings below are preliminary and relate to the analysis documented in the current notebooks and working report.
-
-### Home Support — Ireland, 2025
-
-A comparison of January and December 2025 shows different rates of change across service delivery and waiting-list indicators:
-
-| Indicator | Change between January and December 2025 |
-|---|---:|
-| Total Home Support hours delivered | +8.22% |
-| People waiting for a new Home Support package | +7.08% |
-| People waiting for additional Home Support hours | +23.92% |
-
-The waiting list for additional hours increased more sharply than the total hours delivered. These indicators describe different dimensions of the system and should not be interpreted as a direct measure of individual unmet need.
-
-The HSE source provides waiting-list figures by health region, while the selected hours-delivered figures are available at national level. This limits direct regional comparisons.
-
-### Demographic Analysis — 2020–2025
-
-The CSO population analysis shows growth across the older age groups studied. The population aged **85 and over increased by approximately 27%** between 2020 and 2025.
-
-Population ageing is relevant to long-term care planning, but age alone does not determine an individual's need for care. The project therefore also examines Eurostat indicators of self-reported functional limitations.
-
-### Caregiver Health & Wellbeing
-
-An initial comparison using the CSO Irish Health Survey 2019 found:
-
-- 82% of carers reported good or very good health, compared with 85% of non-carers.
-- Long-standing health conditions were reported by 30% of carers and 25% of non-carers.
-- 81% of carers reported none to minimal depression, compared with 87% of non-carers.
-
-A separate SIPTU survey of 760 Nursing Home workers, primarily Healthcare Assistants, reported that 80% identified understaffing as a cause of stress or burnout, and 54% said staffing shortages significantly affected care quality.
-
-These results come from different sources, populations, and methods. They are descriptive and must not be interpreted as proof that caregiving causes poorer health or wellbeing.
-
-## Selected Visualizations
-
-The repository includes exploratory charts related to unpaid care intensity:
-
-![Unpaid care intensity by economic status](notebooks/unpaid_care_intensity_by_economic_status.png)
-
-![Unpaid care intensity by gender and economic status](notebooks/unpaid_care_intensity_by_gender_and_economic_status.png)
-
-## Current Project Status
-
-**In progress.** The repository contains notebooks for demographic analysis, Home Care operations, Nursing Home operations, government support, unpaid family carers, and caregiver health and wellbeing. The workstreams are at different stages, and the final integrated report and dashboard are not yet complete.
-
-| Workstream | Current status |
-|---|---|
-| Demographic analysis | Initial CSO and Eurostat analysis documented |
-| Home Care operations | HSE extraction, regional validation, and preliminary trend analysis documented |
-| Nursing Home operations | Analysis notebook created; further consolidation required |
-| Government support | Analysis notebook created; further consolidation required |
-| Unpaid family carers | Analysis notebook and visual outputs available |
-| Caregiver health & wellbeing | Initial descriptive comparisons documented |
-| Integrated reporting and dashboard | In progress |
-
-## Repository Structure
+## Repository structure
 
 ```text
 healthcare-operations-intelligence-ireland/
 ├── docs/
-│   ├── data_sources.md
-│   ├── final_report.md
-│   └── processed_data_inventory.md
+│   ├── index.html                         # GitHub Pages dashboard
+│   ├── data_sources.md                    # Source definitions and limitations
+│   ├── final_report.md                    # Working project report
+│   └── processed_data_inventory.md        # Processed dataset inventory
 ├── notebooks/
 │   ├── 01_demographic_analysis.ipynb
 │   ├── 02_home_care_operations.ipynb
@@ -159,45 +129,72 @@ healthcare-operations-intelligence-ireland/
 │   ├── 04_government_support.ipynb
 │   ├── 05_unpaid_family_carers.ipynb
 │   ├── 06_caregiver_health_and_wellbeing.ipynb
-│   ├── 06_csv_inventory.ipynb
-│   ├── unpaid_care_intensity_by_economic_status.png
-│   └── unpaid_care_intensity_by_gender_and_economic_status.png
-├── requirements.txt
+│   └── 07_csv_inventory.ipynb
+├── sql/
+│   ├── 02_home_care_tables.sql
+│   ├── 03_nursing_homes_tables.sql
+│   ├── 04_government_support_tables.sql
+│   ├── 05_unpaid_family_carers_tables.sql
+│   └── 06_caregiver_health_and_wellbeing_tables.sql
+├── data/
+│   ├── raw/                                # Local source files; not for public commit
+│   └── processed/                          # Local prepared datasets; not for public commit
 ├── .gitignore
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
-Raw and processed data files are kept outside the public repository and are not included in the committed file structure.
+The repository's `.gitignore` excludes local data files and virtual environments. Notebooks may therefore require the original datasets in the expected local `data/raw/` or `data/processed/` paths to run from a fresh clone.
 
-## How to Run
+## Running the analysis locally
 
-1. Clone the repository.
-2. Create and activate a Python virtual environment.
-3. Install the project dependencies:
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/thaisCrtn/healthcare-operations-intelligence-ireland.git
+   cd healthcare-operations-intelligence-ireland
+   ```
+
+2. Create and activate a virtual environment:
+
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate
+   ```
+
+   On Windows PowerShell, activate it with:
+
+   ```powershell
+   .venv\Scripts\Activate.ps1
+   ```
+
+3. Install dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-4. Obtain the source datasets listed in [docs/data_sources.md](docs/data_sources.md) and place them in the expected local `data/raw/` structure.
-5. Open the relevant notebook from the `notebooks/` directory.
-6. Run the cells in order. Some notebooks depend on local source files that are not committed to GitHub; update file paths if your local setup differs.
+4. Obtain the source datasets listed in [docs/data_sources.md](docs/data_sources.md) and place them in the appropriate local data folders.
+5. Open the notebooks in Jupyter and run the relevant cells in order. Some notebooks depend on local source files and environment-specific paths.
+6. For the SQL layer, create or connect to a PostgreSQL database and review the scripts in `sql/` before running them.
 
-## Limitations
+## Limitations and responsible interpretation
 
-- Public sources use different definitions, populations, geographic coverage, and reporting periods.
-- Waiting-list counts do not provide individual waiting times or quantify all unmet care needs.
-- The selected HSE source provides regional waiting-list data but national-level hours-delivered data.
-- Functional limitation indicators are self-reported and do not directly measure the need for Home Care or Nursing Home services.
-- The CSO caregiver health indicators relate to the 2019 survey and should not be presented as current estimates.
-- Workforce surveys and qualitative studies describe their own samples; their findings should not be generalised automatically to every care worker in Ireland.
+- Sources differ in definitions, populations, geographic coverage and reporting periods; they should not be combined unless their granularity and meaning are compatible.
+- Waiting-list counts do not provide individual waiting times and do not capture every form of unmet care need.
+- The selected HSE hours-delivered series is national, while selected waiting-list comparisons include regional detail; this limits like-for-like geographic comparison.
+- Registered nursing home capacity is not the same as occupancy, vacancies or the number of beds immediately available.
+- Population ageing and functional limitation indicators provide context; they are not direct counts of people who need Home Support or Nursing Home care.
+- CSO Irish Health Survey caregiver indicators refer to 2019 and should not be presented as current estimates.
+- SIPTU survey findings describe the survey respondents and should not automatically be generalised to the entire workforce.
 - Descriptive associations do not establish causality.
+- The public dashboard is a static website and does not provide live database connectivity.
 
-## Project Documentation
+## Project documentation
 
-- [Data Sources](docs/data_sources.md)
-- [Final Report — working document](docs/final_report.md)
-- [Processed Data Inventory](docs/processed_data_inventory.md)
+- [Data Sources and definitions](docs/data_sources.md)
+- [Working final report](docs/final_report.md)
+- [Processed data inventory](docs/processed_data_inventory.md)
 
 ## Author
 
