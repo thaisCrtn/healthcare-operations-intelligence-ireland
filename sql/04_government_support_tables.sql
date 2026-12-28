@@ -9,7 +9,10 @@ Notes:
   or EUR thousands). No analytical outputs are recalculated here.
 */
 
+-- 1. Schema
 CREATE SCHEMA IF NOT EXISTS government_support;
+
+-- 2. Tables
 
 CREATE TABLE IF NOT EXISTS government_support.home_support_expenditure (
     year INTEGER PRIMARY KEY,
@@ -56,6 +59,7 @@ CREATE TABLE IF NOT EXISTS government_support.pbo_carers_support_grant (
     estimated_payments INTEGER NOT NULL CHECK (estimated_payments >= 0)
 );
 
+-- 3. Basic row-count validation
 SELECT 'home_support_expenditure' AS table_name, COUNT(*) AS total_records
 FROM government_support.home_support_expenditure
 UNION ALL

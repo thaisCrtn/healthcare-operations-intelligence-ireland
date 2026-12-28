@@ -8,8 +8,10 @@ Notes:
 - The intensive-care view is scoped to 2022 and Both sexes, matching UC04.
 */
 
+-- 1. Schema
 CREATE SCHEMA IF NOT EXISTS unpaid_family_carers;
 
+-- 2. Source table
 CREATE TABLE IF NOT EXISTS unpaid_family_carers.unpaid_family_carers (
     statistic_label TEXT NOT NULL,
     census_year INTEGER NOT NULL,
@@ -27,6 +29,8 @@ CREATE TABLE IF NOT EXISTS unpaid_family_carers.unpaid_family_carers (
     )
 );
 
+-- 3. UC05 reporting view: distribution by weekly unpaid-care hours
+-- Includes "Not stated" and excludes the overlapping "All carers" total.
 CREATE OR REPLACE VIEW unpaid_family_carers.vw_care_hours_distribution AS
 SELECT
     census_year,
@@ -38,6 +42,8 @@ WHERE statistic_label = 'Carers'
   AND principal_economic_status = 'All persons aged 15 years and over'
   AND regular_unpaid_help <> 'All carers';
 
+-- 4. UC04 reporting view: share of carers providing 43+ hours of care
+-- by principal economic status in the 2022 Census.
 CREATE OR REPLACE VIEW unpaid_family_carers.vw_intensive_care_by_economic_status AS
 SELECT
     total.census_year,
@@ -62,6 +68,7 @@ WHERE total.statistic_label = 'Carers'
   AND intensive.regular_unpaid_help = '43 or more hours unpaid help per week'
   AND total.principal_economic_status <> 'All persons aged 15 years and over';
 
+-- 5. Basic row-count validation (source table and reporting views)
 SELECT 'unpaid_family_carers' AS object_name, COUNT(*) AS total_records
 FROM unpaid_family_carers.unpaid_family_carers
 UNION ALL

@@ -8,7 +8,10 @@ Notes:
 - It does not recreate analytical calculations already completed in Python.
 */
 
+-- 1. Schema
 CREATE SCHEMA IF NOT EXISTS home_care;
+
+-- 2. Tables
 
 CREATE TABLE IF NOT EXISTS home_care.home_support_waiting_lists (
     month_date DATE PRIMARY KEY,
@@ -43,9 +46,11 @@ CREATE TABLE IF NOT EXISTS home_care.population_65_plus (
     older_population NUMERIC(10,1) NOT NULL CHECK (older_population >= 0)
 );
 
+-- 3. Data dictionary comments
 COMMENT ON COLUMN home_care.population_65_plus.older_population
 IS 'Population aged 65 and over, in thousands of persons.';
 
+-- 4. Basic row-count validation
 SELECT 'home_support_waiting_lists' AS table_name, COUNT(*) AS total_records
 FROM home_care.home_support_waiting_lists
 UNION ALL

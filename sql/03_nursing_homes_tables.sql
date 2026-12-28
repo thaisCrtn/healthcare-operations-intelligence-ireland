@@ -9,7 +9,10 @@ Notes:
   population_65_plus therefore gives beds per 1,000 older people.
 */
 
+-- 1. Schema
 CREATE SCHEMA IF NOT EXISTS nursing_homes;
+
+-- 2. Tables
 
 CREATE TABLE IF NOT EXISTS nursing_homes.nursing_beds (
     year INTEGER PRIMARY KEY,
@@ -33,6 +36,7 @@ CREATE TABLE IF NOT EXISTS nursing_homes.nursing_homes (
     maximum_occupancy INTEGER NOT NULL CHECK (maximum_occupancy >= 0)
 );
 
+-- 3. Data dictionary comments
 COMMENT ON TABLE nursing_homes.nursing_beds
 IS 'National long-term care nursing bed series, 1987–2025.';
 
@@ -45,6 +49,10 @@ IS 'HIQA registered nursing home centres and their maximum registered occupancy.
 COMMENT ON COLUMN nursing_homes.nursing_homes.maximum_occupancy
 IS 'Maximum registered accommodation capacity, not actual occupancy.';
 
+-- 4. Analytical view used by the Nursing Homes analysis / Power BI
+-- The population comparison uses 2025, the reference year in the project analysis.
+-- County labels in the population table use the prefix "Co."; it is removed
+-- before matching to the HIQA county names.
 CREATE OR REPLACE VIEW nursing_homes.vw_county_capacity_65_plus AS
 WITH county_capacity AS (
     SELECT
@@ -76,6 +84,7 @@ FROM county_capacity AS c
 INNER JOIN latest_population AS p
     ON LOWER(c.county) = LOWER(p.county);
 
+-- 5. Basic row-count validation (includes the view)
 SELECT 'nursing_beds' AS object_name, COUNT(*) AS total_records
 FROM nursing_homes.nursing_beds
 UNION ALL

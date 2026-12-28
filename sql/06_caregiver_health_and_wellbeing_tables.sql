@@ -11,8 +11,10 @@ Notes:
   choosing a particular response option.
 */
 
+-- 1. Schema
 CREATE SCHEMA IF NOT EXISTS caregiver_wellbeing;
 
+-- 2. Unpaid family carers: CSO Irish Health Survey 2019
 CREATE TABLE IF NOT EXISTS caregiver_wellbeing.unpaid_carer_health_2019 (
     dimension TEXT NOT NULL,
     indicator TEXT NOT NULL,
@@ -23,6 +25,7 @@ CREATE TABLE IF NOT EXISTS caregiver_wellbeing.unpaid_carer_health_2019 (
     CHECK (difference_pp = carers - non_carers)
 );
 
+-- 3. Professional care workers: SIPTU Nursing Home Workers Survey 2025
 CREATE TABLE IF NOT EXISTS caregiver_wellbeing.professional_care_workers_siptu_2025 (
     indicator TEXT PRIMARY KEY,
     percentage NUMERIC(5,2) NOT NULL CHECK (percentage BETWEEN 0 AND 100),
@@ -34,6 +37,7 @@ CREATE TABLE IF NOT EXISTS caregiver_wellbeing.professional_care_workers_siptu_2
     category TEXT NOT NULL
 );
 
+-- 4. Basic row-count validation
 SELECT 'unpaid_carer_health_2019' AS table_name, COUNT(*) AS total_records
 FROM caregiver_wellbeing.unpaid_carer_health_2019
 UNION ALL
