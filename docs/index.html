@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Healthcare Operations Intelligence Ireland</title>
+<meta name="claude:search" content="Interactive dashboard on long-term care in Ireland: home support, nursing homes, government spending, unpaid family carers and caregiver wellbeing. Five tabbed views with charts, county highlighting and sorting.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9EFF2;--card:#fff;--ink:#123047;--mute:#566a7c;--line:#d5dfe5;--teal:#159A91;--navy:#123047;--light:#8BCBC3;--side:#123047;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1721;--card:#142534;--ink:#e8eef4;--mute:#a3b2c2;--line:#26405400;--navy:#6FA8D6;--side:#0f2030;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1721;--card:#142534;--ink:#e8eef4;--mute:#a3b2c2;--line:#264054;--navy:#6FA8D6;--side:#0f2030;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Source Sans 3",system-ui,sans-serif;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:#fff;padding:24px 14px}aside strong{display:block;font:600 20px/1.2 "Source Serif 4",Georgia,serif;padding:0 10px 20px;border-bottom:3px solid #159A91}
+nav{display:flex;flex-direction:column;gap:4px;margin-top:16px}button,select{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;padding:8px 12px;cursor:pointer}
+nav button{background:none;border:0;color:#cfdde7;text-align:left}nav button:hover{background:#ffffff14}nav button[aria-current=page]{background:#159A91;color:#fff;font-weight:600}
+.wrap{padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}h1{margin:0;font:600 30px/1.2 "Source Serif 4",Georgia,serif}
+.kpis{display:flex;flex-wrap:wrap;background:var(--card);border-top:4px solid var(--teal)}.kpi{flex:1 1 170px;padding:14px 18px;border-right:1px solid var(--line)}.kpi span{color:var(--mute);display:block;min-height:42px}.kpi b{font:600 32px "Source Serif 4",Georgia,serif}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:dense}
+.box{grid-column:span 6;background:var(--card);padding:16px;display:flex;flex-direction:column;min-width:0}.wide{grid-column:span 12}.third{grid-column:span 4}.tall{grid-row:span 3}
+h2{font-size:16px;font-weight:600;margin:0 0 10px}.c{position:relative;flex:1}.c canvas{position:absolute;inset:0}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools:empty{display:none}
+@media(max-width:1000px){.box,.wide,.third{grid-column:span 12}.tall{grid-row:auto}}
+@media(max-width:720px){body{display:block}nav{flex-direction:row;flex-wrap:wrap}.wrap{padding:12px}}
+
+/* Refined portfolio presentation */
+:root{--bg:#f3f6f9;--card:#ffffff;--ink:#142f43;--mute:#647789;--line:#e3eaf0;--teal:#159a91;--navy:#123047;--light:#8bcbc3;--side:#102b40}
+body{grid-template-columns:252px minmax(0,1fr);background:var(--bg);letter-spacing:.005em}
+aside{padding:30px 18px;position:sticky;top:0;height:100vh;box-shadow:8px 0 30px rgba(18,48,71,.07);z-index:5}
+aside strong{font:600 19px/1.28 "Source Serif 4",Georgia,serif;padding:8px 10px 24px;border-bottom:1px solid rgba(255,255,255,.16);letter-spacing:-.02em}
+aside strong:before{content:"";display:block;width:34px;height:4px;background:var(--teal);border-radius:8px;margin:0 0 17px}
+nav{gap:7px;margin-top:24px}
+nav button{padding:12px 13px;border-radius:10px;font-size:14px;transition:background .18s ease,transform .18s ease}
+nav button:before{content:"";display:inline-block;width:7px;height:7px;border:1.5px solid currentColor;border-radius:2px;margin:0 12px 1px 1px;opacity:.8}
+nav button:hover{background:rgba(255,255,255,.09);transform:translateX(2px)}
+nav button[aria-current=page]{background:linear-gradient(100deg,#159a91,#117f7a);box-shadow:0 7px 18px rgba(21,154,145,.22);color:white}
+.wrap{padding:34px clamp(20px,3vw,48px) 22px;gap:20px;max-width:1700px;width:100%;margin:0 auto}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--teal);margin-bottom:8px}
+h1{font:600 clamp(26px,2.2vw,34px)/1.12 "Source Serif 4",Georgia,serif;letter-spacing:-.035em}
+.subtitle{margin:8px 0 0;color:var(--mute);font-size:14px}
+.topbar-meta{display:flex;align-items:center;gap:9px;color:var(--mute);font-size:12px;white-space:nowrap;padding-bottom:4px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#159a91;box-shadow:0 0 0 4px rgba(21,154,145,.12)}
+.meta-divider{color:#b4c1cb}
+.kpis{gap:0;background:transparent;border:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:12px;padding:17px 18px;min-width:0;box-shadow:0 5px 18px rgba(18,48,71,.035)}
+.kpi+.kpi{margin-left:10px}
+.kpi span{font-size:12px;line-height:1.35;min-height:34px;color:var(--mute);font-weight:600}
+.kpi b{display:block;margin-top:9px;font:600 clamp(25px,2vw,31px)/1.1 "Source Serif 4",Georgia,serif;color:var(--ink);letter-spacing:-.025em}
+.grid{gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:19px 20px;box-shadow:0 6px 22px rgba(18,48,71,.045);overflow:hidden}
+.box h2{font-size:14px;line-height:1.35;color:var(--ink);font-weight:700;margin-bottom:15px;letter-spacing:.005em}
+.box .c{min-height:250px}
+.tools{align-items:center;gap:10px}
+.tools select,.tools button{border:1px solid var(--line);border-radius:9px;background:var(--card);padding:9px 13px;font-size:13px;box-shadow:0 2px 8px rgba(18,48,71,.025)}
+.tools button:hover,.tools select:hover{border-color:var(--teal)}
+.footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:14px 2px 4px;color:var(--mute);font-size:11px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi+.kpi{margin-left:0}.box,.wide,.third{grid-column:span 12}}
+@media(max-width:720px){
+ body{display:block}
+ aside{position:relative;height:auto;padding:17px 14px;box-shadow:0 5px 18px rgba(18,48,71,.08)}
+ aside strong{font-size:17px;padding:0 6px 14px}
+ aside strong:before{display:none}
+ nav{margin-top:13px;flex-direction:row;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}
+ nav button{white-space:nowrap;flex:0 0 auto;padding:10px 12px}
+ nav button:before{display:none}
+ .wrap{padding:20px 14px 16px;gap:16px}
+ .topbar{align-items:flex-start;flex-direction:column;padding-bottom:14px}
+ .topbar-meta{font-size:11px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .kpi{padding:13px}
+ .kpi span{font-size:11px;min-height:32px}
+ .kpi b{font-size:24px}
+ .box{padding:15px;border-radius:11px}
+ .footer{flex-direction:column}
+}
+
+</style></head><body>
+<aside><strong>Healthcare Operations Intelligence Ireland</strong><nav id="nav"></nav></aside><div class="wrap"><header class="topbar"><div><div class="eyebrow">IRELAND · HEALTHCARE ANALYTICS</div><h1 id="title"></h1><p class="subtitle">Long-term care, service capacity and caregiver wellbeing</p></div><div class="topbar-meta"><span class="live-dot"></span> Portfolio dashboard <span class="meta-divider">·</span> 2025 / 2026</div></header><main id="main" style="display:flex;flex-direction:column;gap:18px"></main><footer class="footer"><span>Healthcare Operations Intelligence Ireland</span><span>Data-led insight for better care planning</span></footer></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const D={"kpi": {"home": [["New carers waiting, Dec 2025", "2,253"], ["Additional carers waiting, Dec 2025", "3,347"], ["Home support hours, 2025", "25.5M"], ["People supported, 2024", "58,546"], ["Average hours per person, 2024", "405.8"]], "nursing": [["Total nursing homes", "548"], ["Total registered beds", "32,661"], ["Counties covered", "26"], ["Avg. beds per 1,000 older people", "36.9"]], "gov": [["Home support expenditure, 2024", "\u20ac786.60M"], ["Home support hours, 2024", "23.76M"], ["People supported, 2024", "58,546"], ["Carer Support Grant, 2022", "\u20ac327.53M"]], "carers": [["Total unpaid family carers", "294,369"], ["Intensive family carers, 2022", "86,407"], ["High-intensity caregivers, 2022", "31.0%"]], "well": [["Understaffing and stress or burnout", "80%"], ["Seeking jobs in another sector", "40%"], ["Staffing shortages affect care quality", "54%"], ["Regularly rushing or skipping tasks", "30%"]]}, "home": [{"t": "Home support waiting list, 2025", "k": "line", "l": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "s": [["New carers", [2104.0, 2318.0, 2162.0, 2113.0, 2198.0, 2121.0, 2112.0, 2301.0, 2231.0, 2222.0, 2126.0, 2253.0]], ["Additional carers", [2701.0, 2780.0, 2693.0, 2742.0, 2635.0, 2824.0, 2931.0, 3087.0, 3169.0, 3155.0, 3274.0, 3347.0]]], "o": {"wide": 1}}, {"t": "Home support hours delivered, 2025", "k": "line", "l": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "s": [["Direct", [704385.0, 667693.0, 682981.0, 689806.0, 689930.0, 692872.0, 688878.0, 695262.0, 681629.0, 683283.0, 679470.0, 668780.0]], ["Indirect", [1348182.0, 1267450.0, 1337344.0, 1383606.0, 1425702.0, 1444385.0, 1476354.0, 1497422.0, 1511906.0, 1529782.0, 1547096.0, 1552597.0]]], "o": {}}, {"t": "Regional waiting list, December 2025", "k": "bar", "l": ["HSE Dublin Midlands", "HSE Dublin North East", "HSE Dublin South East", "HSE Mid West", "HSE South West", "HSE West and North West"], "s": [["New carers", [113.0, 350.0, 384.0, 245.0, 575.0, 586.0]], ["Additional carers", [245.0, 498.0, 727.0, 633.0, 450.0, 794.0]]], "o": {"horiz": 1}}], "nursing": [["Carlow", 376, 36.1, 8], ["Cavan", 487, 35.3, 10], ["Clare", 883, 37.3, 16], ["Cork", 3797, 38.0, 70], ["Donegal", 918, 28.8, 21], ["Dublin", 8596, 39.3, 106], ["Galway", 1738, 36.9, 38], ["Kerry", 1054, 32.4, 22], ["Kildare", 1534, 44.7, 22], ["Kilkenny", 919, 47.9, 18], ["Laois", 288, 21.0, 5], ["Leitrim", 239, 34.1, 6], ["Limerick", 1317, 35.2, 25], ["Longford", 286, 36.2, 4], ["Louth", 824, 36.8, 12], ["Mayo", 1096, 36.8, 24], ["Meath", 1328, 43.1, 20], ["Monaghan", 364, 31.6, 5], ["Offaly", 498, 35.1, 8], ["Roscommon", 563, 39.6, 11], ["Sligo", 445, 32.7, 8], ["Tipperary", 1274, 39.3, 30], ["Waterford", 923, 40.0, 13], ["Westmeath", 612, 38.7, 10], ["Wexford", 1107, 37.3, 17], ["Wicklow", 1195, 45.6, 19]], "gov": [{"t": "Home support expenditure, \u20ac millions (2020\u20132024)", "k": "line", "l": ["2020", "2021", "2022", "2023", "2024"], "s": [["\u20ac millions", [441.1, 528.9, 584.2, 673.1, 786.6]]], "o": {}}, {"t": "Fair Deal expenditure by category, \u20ac millions", "k": "bar", "l": ["Total Long Term Residential Care", "Total Payments to Private Nursing Homes including Section 39 Agencies", "Private Nursing Homes", "Gross NHSS Cost of Public Nursing Homes", "Nursing Home Fixed and Other Unit Costs", "Payments to Section 38 Agencies", "Section 39 Agencies", "Resident Safety Improvement Scheme (RSI)", "Private Nursing Homes Contract Beds and Subvention Payments", "Temporary Inflation Payment Scheme (TIPS)", "Pandemic Special Recognition Payment (PSRP)", "COVID-19 Temporary Assistance Payment Scheme (TAPS)"], "s": [["2024", [1419.2900390625, 844.5479736328125, 811.1019897460938, 380.489013671875, 164.49200439453125, 29.76099967956543, 20.89299964904785, 9.48900032043457, 3.0999999046325684, 0.36800000071525574, 0.010999999940395355, -0.41499999165534973]], ["2023", [1311.574951171875, 772.2630004882812, 737.6079711914062, 371.3599853515625, 145.49600219726562, 22.45599937438965, 21.915000915527344, 0.0, 3.8269999027252197, 4.382999897003174, 1.2339999675750732, 3.2960000038146973]]], "o": {"horiz": 1, "h": 600, "tall": 1}}, {"t": "Carer support expenditure by scheme, \u20ac millions", "k": "line", "l": ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], "s": [["Carer's Allowance", [653.67, 729.45, 795.36, 862.45, 926.35, 930.56, 993.16, 1082.45, 1202.53, 1305.69]], ["Carer's Benefit", [32.75, 36.38, 38.64, 43.29, 49.37, 47.72, 49.17, 56.3, 63.79, 71.03]], ["Carer's Support Grant", [172.32, 192.92, 203.96, 219.54, 227.54, 257.22, 327.53, 331.96, 351.21, 349.65]]], "o": {}}, {"t": "Carer Support Grant expenditure, \u20ac millions", "k": "line", "l": ["2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022"], "s": [["\u20ac millions", [118.5, 125.143, 172.321, 192.924, 203.958, 219.535, 227.543, 257.223, 327.534]]], "o": {}}], "carers": [{"t": "Unpaid care hours per week, Census 2022", "k": "bar", "l": ["1-14 hours", "15-28 hours", "29-42 hours", "43 or more hours", "Not stated"], "s": [["Carers", [133603.0, 40239.0, 18172.0, 86407.0, 15948.0]]], "o": {"wide": 1}}, {"t": "Intensive carers by economic status", "k": "bar", "l": ["Persons at work", "Unemployed looking for first regular job", "Unemployed having lost or given up previous job", "Student or pupil", "Looking after home/family", "Retired", "Unable to work due to permanent sickness or disability", "Others not in labour force"], "s": [["Intensive carers", [32133.0, 299.0, 3149.0, 1322.0, 26909.0, 14986.0, 4529.0, 3080.0]]], "o": {"horiz": 1, "h": 340}}, {"t": "Intensive care rate by economic status (%)", "k": "bar", "l": ["Persons at work", "Unemployed looking for first regular job", "Unemployed having lost or given up previous job", "Student or pupil", "Looking after home/family", "Retired", "Unable to work due to permanent sickness or disability", "Others not in labour force"], "s": [["Rate %", [19.15, 21.7, 27.58, 13.33, 57.09, 38.14, 36.11, 62.93]]], "o": {"horiz": 1, "h": 340}}], "well": [{"t": "Mental health: carers vs non-carers, 2019 (%)", "k": "bar", "l": ["Mild depression", "Moderate depression", "Moderately severe or severe depression", "None to minimal depression"], "s": [["Carers", [13.0, 4.0, 2.0, 81.0]], ["Non-carers", [8.0, 3.0, 2.0, 87.0]]], "o": {"horiz": 1, "h": 340}}, {"t": "Physical health: carers vs non-carers, 2019 (%)", "k": "bar", "l": ["Bad or Very Bad", "Fair", "Good or Very Good", "Limited but not severely", "Long-standing condition: No", "Long-standing condition: Yes", "Not limited at all", "Severely limited"], "s": [["Carers", [4.0, 15.0, 82.0, 17.0, 70.0, 30.0, 79.0, 4.0]], ["Non-carers", [3.0, 11.0, 85.0, 13.0, 75.0, 25.0, 83.0, 5.0]]], "o": {"horiz": 1, "h": 340}}, {"t": "Workplace pressure among care workers, 2025 (%)", "k": "bar", "l": ["Regularly rush or skip care tasks", "Sometimes rush or skip care tasks", "Staffing shortages significantly affect care quality"], "s": [["%", [30.0, 56.0, 54.0]]], "o": {"horiz": 1}}, {"t": "Time available to provide care, 2025 (%)", "k": "bar", "l": ["Always have enough time"], "s": [["%", [17.0]]], "o": {"horiz": 1}}]};
+const $=s=>document.querySelector(s),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const N=(v,d=0)=>v.toLocaleString('en-IE',{maximumFractionDigits:d,minimumFractionDigits:d});
+const PAGES={home:'Home care',nursing:'Nursing homes',gov:'Government support',carers:'Family carers',well:'Caregiver wellbeing'};
+let charts=[],county='',sort='value';
+function chart(title,type,labels,sets,o={}){
+ const el=document.createElement('section');el.className='box'+(o.wide?' wide':'')+(o.third?' third':'')+(o.tall?' tall':'');
+ el.innerHTML=`<h2>${title}</h2><div class="c" style="min-height:${o.h||250}px"><canvas role="img" aria-label="${title}"></canvas></div>`;
+ $('#grid').append(el);const col=[css('--teal'),css('--navy'),css('--light')];
+ charts.push(new Chart(el.querySelector('canvas'),{type,data:{labels:labels.map(l=>o.horiz&&l.length>26?l.match(/.{1,26}(\s|$)|\S+(\s|$)/g).map(s=>s.trim()):l),datasets:sets.map(([label,data],i)=>({label,data,borderColor:col[i],backgroundColor:o.hi?labels.map(l=>!county||l===county?col[i]:col[i]+'40'):col[i],tension:.2}))},
+ options:{maintainAspectRatio:false,animation:false,indexAxis:o.horiz?'y':'x',interaction:{mode:'index',intersect:false,axis:o.horiz?'y':'x'},
+ onClick:o.hi?(e,a)=>{if(a.length){const l=labels[a[0].index];county=county===l?'':l;show()}}:undefined,
+ plugins:{legend:{display:sets.length>1}},scales:{[o.horiz?'y':'x']:{ticks:{autoSkip:false},grid:{display:false}},[o.horiz?'x':'y']:{beginAtZero:true,grid:{color:css('--line')}}}}}))}
+function show(){
+ const p=PAGES[location.hash.slice(1)]?location.hash.slice(1):'home';
+ charts.forEach(c=>c.destroy());charts=[];Chart.defaults.color=css('--mute');
+ $('#nav').innerHTML=Object.entries(PAGES).map(([k,v])=>`<button ${k===p?'aria-current="page"':''} onclick="location.hash='${k}'">${v}</button>`).join('');
+ $('#title').textContent=PAGES[p];$('#main').innerHTML=`<div class="kpis">${D.kpi[p].map(([l,v])=>`<div class="kpi"><span>${l}</span><b>${v}</b></div>`).join('')}</div><div class="tools" id="tools"></div><div class="grid" id="grid"></div>`;
+ const g=D[p];
+ if(p==='nursing'){
+  $('#tools').innerHTML=`<select id="cty" aria-label="Highlight county"><option value="">All counties</option>${g.map(r=>`<option ${r[0]===county?'selected':''}>${r[0]}</option>`).join('')}</select><button id="srt">${sort==='value'?'Sort A to Z':'Sort by value'}</button>`;
+  $('#cty').onchange=e=>{county=e.target.value;show()};$('#srt').onclick=()=>{sort=sort==='value'?'name':'value';show()};
+  [['Registered bed capacity by county',1],['Beds per 1,000 older people by county',2],['Number of nursing homes by county',3]].forEach(([t,i])=>{
+   const r=[...g].sort((a,b)=>sort==='value'?b[i]-a[i]:a[0].localeCompare(b[0]));
+   chart(t,'bar',r.map(x=>x[0]),[[t,r.map(x=>x[i])]],{third:1,hi:1,horiz:1,h:640})});
+ } else g.forEach(c=>chart(c.t,c.k,c.l,c.s,c.o));
+}
+addEventListener('hashchange',show);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',show);
+new MutationObserver(show).observe(document.documentElement,{attributeFilter:['data-theme']});show();
+</script></body></html>
